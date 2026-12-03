@@ -1,0 +1,65 @@
+import importlib
+
+from PySide6 import QtWidgets, QtCore
+from shiboken6 import wrapInstance
+
+import maya.OpenMayaUI as omui
+import maya.cmds as cmds
+
+# need a class for outdoor lights maybe
+# within my outdoor lights, will have day, night, and sunset
+# 2 point lights, and one directional light
+
+#class for indoor lights
+# within indoor, will have day, night, club lights
+# 2 point lights, one rim light
+
+# need a mood section for both, happy, sad, dramatic
+# certain lights will be created only if those checkboxes or 
+# drop down menus are checked
+#class Lights():
+
+
+def get_main_maya_win():
+    main_win = omui.MQtUtil.mainWindow()
+    return wrapInstance(int(main_win), QtWidgets.QWidget)
+
+
+class LightsGUI(QtWidgets.QDialog):
+
+    def __init__(self):
+        super().__init__(get_main_maya_win())
+        self.light_generator = Lights()
+        self.setWindowTitle = ("Procedural Lights")
+        self.setWindowFlags(self.windowFlags() |
+                            QtCore.Qt.WindowType.WindowStaysOnTopHint)
+        self.create_layout()
+        self.create_connections()
+
+    def create_layout(self):
+        self.main_lay = QtWidgets.QVBoxLayout()
+        self._form_ui()
+        self.create_btn = QtWidgets.QPushButton("Light it Up!")
+        self.main_lay.addWidget(self.create_btn)
+        self.setLayout(self.main_lay)
+
+    def _form_ui(self):
+        self.form_lay = QtWidgets.QFormLayout()
+        self.outdoor_chk = QtWidgets.QCheckBox()
+        self.indoor_chk = QtWidgets.QCheckBox()
+        self.outdoor_chk.setChecked(False)
+        self.indoor_chk.setChecked(False)
+        self.form_lay.addRow("Outside Scene", self.outdoor_chk)
+        self.form_lay.addRow("Inside Scene", self.indoor_chk)
+        self.main_lay.addLayout(self.form_lay)
+
+    def create_connections(self):
+        self.create_btn.clicked.connect(self.create)
+
+    #@QtCore.Slot()
+    #def create(self):
+
+
+lights_gui = LightsGUI()
+lights_gui.show()
+
