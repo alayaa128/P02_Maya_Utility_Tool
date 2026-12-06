@@ -23,14 +23,23 @@ class Lights():
 
     def create(self):
         light_grp = []
-        key_light = cmds.spotLight(name="key light", intensity=10000.0,
-                                   rgb=[0.99, 0.99, 0.01], decayRate=2,
-                                   penumbra=4.6, coneAngle=87.6,
-                                   useRayTraceShadows=True)
-        light_grp.append(key_light)
+        keylight = self.create_keylight()
+        fillight = self.create_fillight()
+        light_grp.append(keylight)
+        light_grp.append(fillight)
         scene_lights_grp = cmds.group(light_grp, name="Scene lights")
 
         return scene_lights_grp
+
+    def create_keylight(self):
+        keylight = cmds.spotLight(name="keylight", intensity=10000.0, rgb=[0.99, 0.99, 0.01], decayRate=2, penumbra=4.6, coneAngle=87.6, useRayTraceShadows=True, position=[124, 44, 31], rotation=[-21, 69, 0])
+
+        return keylight
+
+    def create_fillight(self):
+        fillight = cmds.spotLight(name="fillight", intensity=7000.0, rgb=[0.99, 0.99, 0.01], decayRate=2, penumbra=4.6, coneAngle=87.6, useRayTraceShadows=True, position=[-184, 39, 31], rotation=[-18, -58, 0])
+
+        return fillight
 
 
 def get_main_maya_win():
