@@ -21,11 +21,11 @@ import maya.cmds as cmds
 
 class Lights():
 
-    def create(self):
+    def create(self, key_color, fill_color, back_color):
         light_grp = []
-        keylight = self.create_keylight()
-        fillight = self.create_fillight()
-        backlight = self.create_backlight
+        keylight = self.create_keylight(key_color)
+        fillight = self.create_fillight(fill_color)
+        backlight = self.create_backlight(back_color)
         light_grp.append(keylight)
         light_grp.append(fillight)
         light_grp.append(backlight)
@@ -33,18 +33,18 @@ class Lights():
 
         return scene_lights_grp
 
-    def create_keylight(self):
-        keylight = cmds.spotLight(name="keylight", intensity=10000.0, rgb=[0.99, 0.99, 0.01], decayRate=2, penumbra=4.6, coneAngle=87.6, useRayTraceShadows=True, position=[124, 44, 31], rotation=[-21, 69, 0])
+    def create_keylight(self, color):
+        keylight = cmds.spotLight(name="keylight", intensity=10000.0, rgb=color, decayRate=2, penumbra=4.6, coneAngle=87.6, useRayTraceShadows=True, position=[124, 44, 31], rotation=[-21, 69, 0])
 
         return keylight
 
-    def create_fillight(self):
-        fillight = cmds.spotLight(name="fillight", intensity=7000.0, rgb=[0.99, 0.99, 0.01], decayRate=2, penumbra=4.6, coneAngle=87.6, useRayTraceShadows=True, position=[-184, 39, 31], rotation=[-18, -58, 0])
+    def create_fillight(self, color):
+        fillight = cmds.spotLight(name="fillight", intensity=7000.0, rgb=color, decayRate=2, penumbra=4.6, coneAngle=87.6, useRayTraceShadows=True, position=[-184, 39, 31], rotation=[-18, -58, 0])
 
         return fillight
 
-    def create_backlight(self):
-        backlight = cmds.directionalLight(name="backlight", intensity=3.0, rgb=[0.99, 0.99, 0.01], rotation=[-17.4, 0, 0])
+    def create_backlight(self, color):
+        backlight = cmds.directionalLight(name="backlight", intensity=3.0, rgb=color, rotation=[-17.4, 0, 0])
 
         return backlight
 
@@ -59,6 +59,46 @@ class LightsGUI(QtWidgets.QDialog):
     def __init__(self):
         super().__init__(parent=get_main_maya_win())
         self.light_generator = Lights()
+
+        self.light_colors = {
+
+            "outdoor_day": {
+                "key": [1.0, 0.95, 0.8],
+                "fill": [0.7, 0.8, 1.0],
+                "back": [1.0, 1.0, 1.0]
+            },
+
+            "outdoor_night": {
+                    "key": [0.3, 0.4, 1.0],
+                    "fill": [0.15, 0.2, 0.5],
+                    "back": [0.4, 0.5, 1.0]
+            },
+
+            "outdoor_sunset": {
+                    "key": [1.0, 0.4, 0.1],
+                    "fill": [1.0, 0.7, 0.4],
+                    "back": [0.8, 0.2, 0.1]
+            },
+
+            "indoor_day": {
+                    "key": [1.0, 0.9, 0.7],
+                    "fill": [0.8, 0.85, 1.0],
+                    "back": [1.0, 1.0, 1.0]
+            },
+
+            "indoor_night": {
+                    "key": [1.0, 0.6, 0.3],
+                    "fill": [0.2, 0.3, 0.7],
+                    "back": [0.3, 0.4, 0.8]
+            },
+
+            "indoor_club": {
+                    "key": [1.0, 0.0, 0.2],
+                    "fill": [0.1, 0.0, 1.0],
+                    "back": [0.0, 1.0, 0.5]
+            }
+        }
+
         self.setWindowTitle("Procedural Lights")
         self.setMinimumSize(300, 200)
         self.setWindowFlags(self.windowFlags() |
@@ -107,9 +147,38 @@ class LightsGUI(QtWidgets.QDialog):
     def create_connections(self):
         self.create_btn.clicked.connect(self.create)
 
+    def selected_color(self):
+
+        if self.outdoor_chk.isChecked():
+
+            if self.o_day_radbtn.isChecked():
+                return "outdoor_day"
+
+            elif self.o_night_radbtn.isChecked():
+                return "outdoor_night"
+
+            elif self.o_sunset_radbtn.isChecked():
+                return "outdoor_sunset"
+
+        elif self.indoor_chk.isChecked():
+
+            if self.i_day_radbtn.isChecked():
+                return "indoor_day"
+
+            elif self.i_night_radbtn.isChecked():
+                return "indoor_night"
+
+            elif self.i_club_radbtn.isChecked():
+                return "indoor_club"
+
+        return None
+
     @QtCore.Slot()
     def create(self):
-        self.light_generator.create()
+        color_name = self.selected_color()
+        color = self.light_colors[color_name]
+
+        self.light_generator.create(color["key"], color["fill"], color["back"])
 
 
 lights_gui = LightsGUI()
