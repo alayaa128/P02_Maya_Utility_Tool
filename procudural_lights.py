@@ -44,7 +44,7 @@ class Lights():
         return fillight
 
     def create_backlight(self):
-        backlight = cmds.directionalLight(name="backlight", intensity=3.0, rotation=[-17.4, 0, 0])
+        backlight = cmds.directionalLight(name="backlight", intensity=3.0, rgb=[0.99, 0.99, 0.01], rotation=[-17.4, 0, 0])
 
         return backlight
 
