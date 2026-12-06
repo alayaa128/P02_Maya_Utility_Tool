@@ -17,7 +17,18 @@ import maya.cmds as cmds
 # need a mood section for both, happy, sad, dramatic
 # certain lights will be created only if those checkboxes or 
 # drop down menus are checked
-#class Lights():
+
+
+class Lights():
+
+    def create(self):
+        light_grp = []
+        key_light = cmds.pointLight(name="key light", intensity=10000.0,
+                                    rgb=[252, 252, 3], decayRate=2)
+        light_grp.append(key_light)
+        scene_lights_grp = cmds.group(light_grp, name="Scene lights")
+
+        return scene_lights_grp
 
 
 def get_main_maya_win():
@@ -28,9 +39,10 @@ def get_main_maya_win():
 class LightsGUI(QtWidgets.QDialog):
 
     def __init__(self):
-        super().__init__(get_main_maya_win())
+        super().__init__(parent=get_main_maya_win())
         self.light_generator = Lights()
-        self.setWindowTitle = ("Procedural Lights")
+        self.setWindowTitle("Procedural Lights")
+        self.setMinimumSize(300, 200)
         self.setWindowFlags(self.windowFlags() |
                             QtCore.Qt.WindowType.WindowStaysOnTopHint)
         self.create_layout()
@@ -57,19 +69,21 @@ class LightsGUI(QtWidgets.QDialog):
         self.form_lay.addRow("Day(noon)", self.o_day_radbtn)
         self.form_lay.addRow("Night", self.o_night_radbtn)
         self.form_lay.addRow("Sunset", self.o_sunset_radbtn)
+
         self.form_lay.addRow("Inside Scene", self.indoor_chk)
         self.form_lay.addRow("Day(noon)", self.i_day_radbtn)
         self.form_lay.addRow("Night", self.i_night_radbtn)
         self.form_lay.addRow("Club lights", self.i_club_radbtn)
+
         self.main_lay.addLayout(self.form_lay)
 
     def create_connections(self):
         self.create_btn.clicked.connect(self.create)
 
-    #@QtCore.Slot()
-    #def create(self):
+    @QtCore.Slot()
+    def create(self):
+        self.light_generator.create
 
 
 lights_gui = LightsGUI()
 lights_gui.show()
-
