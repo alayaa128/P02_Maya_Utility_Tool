@@ -74,25 +74,34 @@ class LightsGUI(QtWidgets.QDialog):
         self.setLayout(self.main_lay)
 
     def _form_ui(self):
-        self.form_lay = QtWidgets.QFormLayout()
-        self.outdoor_chk = QtWidgets.QCheckBox()
-        self.o_day_radbtn = QtWidgets.QRadioButton()
-        self.o_night_radbtn = QtWidgets.QRadioButton()
-        self.o_sunset_radbtn = QtWidgets.QRadioButton()
-        self.indoor_chk = QtWidgets.QCheckBox()
-        self.i_day_radbtn = QtWidgets.QRadioButton()
-        self.i_night_radbtn = QtWidgets.QRadioButton()
-        self.i_club_radbtn = QtWidgets.QRadioButton()
-        self.form_lay.addRow("Outside Scene", self.outdoor_chk)
-        self.form_lay.addRow("Day(noon)", self.o_day_radbtn)
-        self.form_lay.addRow("Night", self.o_night_radbtn)
-        self.form_lay.addRow("Sunset", self.o_sunset_radbtn)
+        self.form_lay = QtWidgets.QHBoxLayout()
+        self.outdoor_lay = QtWidgets.QVBoxLayout()
 
-        self.form_lay.addRow("Inside Scene", self.indoor_chk)
-        self.form_lay.addRow("Day(noon)", self.i_day_radbtn)
-        self.form_lay.addRow("Night", self.i_night_radbtn)
-        self.form_lay.addRow("Club lights", self.i_club_radbtn)
+        self.outdoor_chk = QtWidgets.QCheckBox("Outside Scene")
+        self.o_day_radbtn = QtWidgets.QRadioButton("Day(noon)")
+        self.o_night_radbtn = QtWidgets.QRadioButton("Night")
+        self.o_sunset_radbtn = QtWidgets.QRadioButton("Sunset")
 
+        self.outdoor_lay.addWidget(self.outdoor_chk)
+        self.outdoor_lay.addWidget(self.o_day_radbtn)
+        self.outdoor_lay.addWidget(self.o_night_radbtn)
+        self.outdoor_lay.addWidget(self.o_sunset_radbtn)
+
+        self.indoor_lay = QtWidgets.QVBoxLayout()
+
+        self.indoor_chk = QtWidgets.QCheckBox("Inside Scene")
+        self.i_day_radbtn = QtWidgets.QRadioButton("Day(noon)")
+        self.i_night_radbtn = QtWidgets.QRadioButton("Night")
+        self.i_club_radbtn = QtWidgets.QRadioButton("Club lights")
+        
+        self.indoor_lay.addWidget(self.indoor_chk)
+        self.indoor_lay.addWidget(self.i_day_radbtn)
+        self.indoor_lay.addWidget(self.i_night_radbtn)
+        self.indoor_lay.addWidget(self.i_club_radbtn)
+
+        self.form_lay.addLayout(self.outdoor_lay)
+        self.form_lay.addLayout(self.indoor_lay)
+               
         self.main_lay.addLayout(self.form_lay)
 
     def create_connections(self):
