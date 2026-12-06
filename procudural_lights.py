@@ -23,8 +23,10 @@ class Lights():
 
     def create(self):
         light_grp = []
-        key_light = cmds.pointLight(name="key light", intensity=10000.0,
-                                    rgb=[252, 252, 3], decayRate=2)
+        key_light = cmds.spotLight(name="key light", intensity=10000.0,
+                                   rgb=[0.99, 0.99, 0.01], decayRate=2,
+                                   penumbra=4.6, coneAngle=87.6,
+                                   useRayTraceShadows=True)
         light_grp.append(key_light)
         scene_lights_grp = cmds.group(light_grp, name="Scene lights")
 
@@ -82,7 +84,7 @@ class LightsGUI(QtWidgets.QDialog):
 
     @QtCore.Slot()
     def create(self):
-        self.light_generator.create
+        self.light_generator.create()
 
 
 lights_gui = LightsGUI()
